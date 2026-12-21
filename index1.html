@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачки</title>
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index1.html" class=nav-link active>Задачки</a>
+        <a href="index2.html" class="nav-link">Змейка</a>
+    </nav>
+
+<section class="task" id="task1">
+    <h2>Задания 1–5: Поле и кнопки</h2>
+
+    <input type="text" id="textField" placeholder="Текстовое поле" />
+
+    <div class="buttons">
+        <button id="btnFill">Заполнить текст</button>
+        <button id="btnAlert">Показать alert</button>
+        <button id="btnLock">Заблокировать</button>
+        <button id="btnHideContent">Скрыть содержимое</button>
+        <button id="btnHideField">Скрыть поле</button>
+    </div>
+</section>
+
+<section class="task" id="task6">
+    <h2>Задание 6: Фигура с наведением</h2>
+    <div id="hoverFigure" class="figure circle"></div>
+</section>
+
+<section class="task" id="task7">
+    <h2>Задание 7: Несколько фигур</h2>
+    <label>
+        Количество фигур:
+        <input type="number" id="figureCount" value="4" min="1" max="50" />
+    </label>
+    <button id="btnCreateFigures">Создать</button>
+    <div id="figuresContainer"></div>
+</section>
+
+<section class="task" id="task8">
+    <h2>Задание 8: Автодополнение</h2>
+    <input type="text" id="autocompleteInput" placeholder="Начните вводить..." autocomplete="off" />
+    <ul id="suggestionsList"></ul>
+</section>
+
+<section class="task" id="task9">
+    <h2>Задание 9: След мыши и скорость</h2>
+    <div id="speedDisplay">Скорость: 0 px/с</div>
+    <div id="mouseTrailContainer"></div>
+</section>
+
+<section class="task" id="task10">
+    <h2>Задание 10: Подвинь меня</h2>
+    <div id="dragZone" class="drag-zone">
+        <div id="dragBlock" class="drag-block">Подвинь меня</div>
+    </div>
+</section>
+
+<script>
+const textField = document.getElementById('textField');
+const btnFill = document.getElementById('btnFill');
+const btnAlert = document.getElementById('btnAlert');
+const btnLock = document.getElementById('btnLock');
+const btnHideContent = document.getElementById('btnHideContent');
+const btnHideField = document.getElementById('btnHideField');
+
+btnFill.addEventListener('click', () => {
+    textField.value = 'Содержимое текстового поля';
+});
+
+btnAlert.addEventListener('click', () => {
+    const val = textField.value.trim();
+    if (val) {
+        alert(`Вы ввели «${val}»`);
+    } else {
+        alert('Вы ничего не ввели');
+    }
+});
+
+btnLock.textContent = 'Разблокировано';
+btnLock.addEventListener('click', () => {
+    const locked = textField.disabled;
+    textField.disabled = !locked;
+    btnLock.textContent = textField.disabled ? 'Заблокировано' : 'Разблокировано';
+});
+
+btnHideContent.textContent = 'Доступно';
+btnHideContent.addEventListener('click', () => {
+    const isPassword = textField.type === 'password';
+    textField.type = isPassword ? 'text' : 'password';
+    btnHideContent.textContent = textField.type === 'password' ? 'Скрыто' : 'Доступно';
+});
+
+btnHideField.textContent = 'Скрыть поле';
+btnHideField.addEventListener('click', () => {
+    const hidden = textField.style.display === 'none';
+    textField.style.display = hidden ? '' : 'none';
+    btnHideField.textContent = hidden ? 'Скрыть поле' : 'Показать поле';
+});
+
+const hoverFigure = document.getElementById('hoverFigure');
+
+hoverFigure.addEventListener('mouseenter', () => {
+    hoverFigure.style.backgroundColor = 'blue';
+});
+hoverFigure.addEventListener('mouseleave', () => {
+    hoverFigure.style.backgroundColor = 'pink';
+});
+
+const figureCountInput = document.getElementById('figureCount');
+const btnCreateFigures = document.getElementById('btnCreateFigures');
+const figuresContainer = document.getElementById('figuresContainer');
+
+btnCreateFigures.addEventListener('click', () => {
+    const count = parseInt(figureCountInput.value, 10) || 0;
+    figuresContainer.innerHTML = '';
+
+    const FigureTypes = ['circle', 'triangle', 'rhombus', 'squere'];
+
+    for (let i = 0; i < count; i++) {
+        const fig = document.createElement('div');
+        const type = FigureTypes[i % FigureTypes.length];
+        fig.className = 'figure ' + type;
+        fig.dataset.active = 'false';
+        fig.style.backgroundColor = 'pink';
+
+        fig.addEventListener('click', () => {
+            const wasActive = fig.dataset.active === 'true';
+            figuresContainer.querySelectorAll('.figure').forEach(f => {
+                f.dataset.active = 'false';
+                f.style.backgroundColor = 'pink';
+            });
+            if (!wasActive) {
+                fig.dataset.active = 'true';
+                fig.style.backgroundColor = 'green';
+            }
+        });
+
+        figuresContainer.appendChild(fig);
+    }
+});
+
+const autocompleteInput = document.getElementById('autocompleteInput');
+const suggestionsList = document.getElementById('suggestionsList');
+
+const dictionary = [
+    'JavaScript', 'Java', 'HTML', 'CSS', 'Python', 'PHP',
+    'React', 'Angular', 'Node.js', 'TypeScript', 'Hello, world', 
+    'C++', 'C#', 'Ruby', 'Swift', 'Kotlin', 'Go', 
+    'SQL', 'PostgreSQL', 'Docker', 'Kubernetes', 'IT',
+    'Pink', 'Putple', 'Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Black',
+    'White', 'WEB', 'Khanty-Mansiysk', 'UGU',
+    'Вебка', 'Программирование', 'Сайт', 'Привет, мир', 'Абракадабра' 
+];
+
+autocompleteInput.addEventListener('input', () => {
+    const query = autocompleteInput.value.trim().toLowerCase();
+    suggestionsList.innerHTML = '';
+
+    if (!query) return;
+
+    const matches = dictionary.filter(item =>
+        item.toLowerCase().includes(query)
+    );
+
+    matches.forEach(match => {
+        const li = document.createElement('li');
+        li.textContent = match;
+        li.addEventListener('click', () => {
+            autocompleteInput.value = match;
+            suggestionsList.innerHTML = '';
+        });
+        suggestionsList.appendChild(li);
+    });
+});
+
+document.addEventListener('click', (e) => {
+    if (e.target !== autocompleteInput && e.target.parentElement !== suggestionsList) {
+        suggestionsList.innerHTML = '';
+    }
+});
+
+const speedDisplay = document.getElementById('speedDisplay');
+const trailContainer = document.getElementById('mouseTrailContainer');
+
+let lastMouse = null;
+let trailPoints = [];
+const TRAIL_LIFETIME = 1500;
+
+document.addEventListener('mousemove', (e) => {
+    const now = performance.now();
+
+    const dot = document.createElement('div');
+    dot.className = 'trail-dot';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    trailContainer.appendChild(dot);
+
+    trailPoints.push({ el: dot, time: now });
+
+    trailPoints = trailPoints.filter(p => {
+        if (now - p.time > TRAIL_LIFETIME) {
+            p.el.remove();
+            return false;
+        }
+        return true;
+    });
+
+    if (lastMouse) {
+        const dt = now - lastMouse.time;
+        const dx = e.clientX - lastMouse.x;
+        const dy = e.clientY - lastMouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dt > 0) {
+            const speed = Math.round(dist / (dt / 1000));
+            speedDisplay.textContent = `Скорость: ${speed} px/с`;
+        }
+    }
+
+    lastMouse = { x: e.clientX, y: e.clientY, time: now };
+});
+
+const dragZone = document.getElementById('dragZone');
+const dragBlock = document.getElementById('dragBlock');
+
+let isDragging = false;
+let offsetX = 0;
+let offsetY = 0;
+
+dragBlock.style.position = 'absolute';
+dragBlock.style.left = '20px';
+dragBlock.style.top = '20px';
+dragBlock.style.cursor = 'grab';
+
+dragBlock.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    offsetX = e.clientX - dragBlock.getBoundingClientRect().left;
+    offsetY = e.clientY - dragBlock.getBoundingClientRect().top;
+    dragBlock.style.cursor = 'grabbing';
+    e.preventDefault();
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+
+    const zoneRect = dragZone.getBoundingClientRect();
+    const blockRect = dragBlock.getBoundingClientRect();
+
+    let newLeft = e.clientX - offsetX - zoneRect.left;
+    let newTop = e.clientY - offsetY - zoneRect.top;
+
+    const maxLeft = zoneRect.width - blockRect.width;
+    const maxTop = zoneRect.height - blockRect.height;
+
+    newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+    newTop = Math.max(0, Math.min(newTop, maxTop));
+
+    dragBlock.style.left = newLeft + 'px';
+    dragBlock.style.top = newTop + 'px';
+});
+
+document.addEventListener('mouseup', () => {
+    if (isDragging) {
+        isDragging = false;
+        dragBlock.style.cursor = 'grab';
+    }
+});
+</script>
+</body>
+</html>
